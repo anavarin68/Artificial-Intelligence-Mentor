@@ -84,37 +84,79 @@ export default function ResumeBuilder({
       .filter(Boolean);
 
   const handleGenerateSummary = async () => {
-    const result = await generateSummaryFn({
-      summary: formValues.summary || "",
-      skills: formValues.skills || "",
-      experience: formValues.experience || [],
-      education: formValues.education || [],
-      projects: formValues.projects || [],
-      contactInfo: formValues.contactInfo || {},
-    });
+    try {
+      const result = await generateSummaryFn({
+        summary: formValues.summary || "",
+        skills: formValues.skills || "",
+        experience: formValues.experience || [],
+        education: formValues.education || [],
+        projects: formValues.projects || [],
+        contactInfo: formValues.contactInfo || {},
+      });
 
-    if (result) {
-      setValue("summary", result, { shouldDirty: true, shouldValidate: true });
-      toast.success("Summary generated successfully!");
+      console.log("📋 Generate Summary Result:", result);
+      console.log("📋 Result Type:", typeof result);
+      console.log("📋 Result Length:", result?.length);
+
+      if (result && typeof result === "string" && result.trim().length > 0) {
+        const trimmedResult = result.trim();
+        console.log("✅ Setting summary to:", trimmedResult);
+        
+        setValue("summary", trimmedResult, { 
+          shouldDirty: true, 
+          shouldValidate: true,
+          shouldTouch: true 
+        });
+        
+        toast.success("✅ Summary generated successfully!");
+      } else {
+        console.error("❌ Empty or invalid result:", result);
+        toast.error("Failed to generate summary - empty result");
+      }
+    } catch (error) {
+      console.error("❌ Generate Summary Error:", error);
+      toast.error(error?.message || "Failed to generate summary. Please try again.");
     }
   };
 
   const handleImproveSummary = async () => {
-    const currentSummary = (formValues.summary || "").trim();
+    try {
+      const currentSummary = (formValues.summary || "").trim();
 
-    if (!currentSummary) {
-      toast.error("Please enter a summary first");
-      return;
-    }
+      if (!currentSummary) {
+        toast.error("Please enter a summary first");
+        return;
+      }
 
-    const result = await improveSummaryFn({
-      current: currentSummary,
-      type: "summary",
-    });
+      console.log("📝 Current Summary:", currentSummary);
 
-    if (result) {
-      setValue("summary", result, { shouldDirty: true, shouldValidate: true });
-      toast.success("Summary improved successfully!");
+      const result = await improveSummaryFn({
+        current: currentSummary,
+        type: "summary",
+      });
+
+      console.log("📝 Improve Summary Result:", result);
+      console.log("📝 Result Type:", typeof result);
+      console.log("📝 Result Length:", result?.length);
+
+      if (result && typeof result === "string" && result.trim().length > 0) {
+        const improvedText = result.trim();
+        console.log("✅ Setting improved summary:", improvedText);
+        
+        setValue("summary", improvedText, { 
+          shouldDirty: true, 
+          shouldValidate: true,
+          shouldTouch: true 
+        });
+        
+        toast.success("✅ Summary improved successfully!");
+      } else {
+        console.error("❌ Invalid result received:", result);
+        toast.error("Failed to improve summary - empty result");
+      }
+    } catch (error) {
+      console.error("❌ Improve Summary Error:", error);
+      toast.error(error?.message || "Failed to improve summary. Please try again.");
     }
   };
 

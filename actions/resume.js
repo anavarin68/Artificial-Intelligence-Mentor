@@ -170,6 +170,89 @@ export async function improveWithAI({ current, type }) {
 
   if (!user) throw new Error("User not found");
 
+  if (!current || !current.trim()) {
+    throw new Error("Please provide content to improve");
+  }
+
+  // Special handling for professional summary
+  if (type === "summary") {
+    const userSkills = (user.skills || []).slice(0, 6).join(", ");
+    const yearsOfExp = user.experience || 0;
+    const userBio = user.bio || "";
+    
+    const prompt = `
+      As an expert resume writer, create a professional summary for a ${user.industry || "professional"} with the following details:
+      
+      User Details:
+      - Years of Experience: ${yearsOfExp}
+      - Key Skills: ${userSkills || "Not specified"}
+      - Bio/Background: ${userBio || "Not provided"}
+      - Current Summary: "${current}"
+      
+      Your Task:
+      Create a professional summary in 30-40 words following this structure:
+      
+      Format:
+      [Education/Experience Level] with practical experience in [Key Technologies/Skills] through [Experience Context]. Interested in [Career Goal/Interest].
+      
+      Example:
+      "Computer Science undergraduate with practical experience in Java, Spring Boot, RESTful APIs, and MySQL through academic projects and internship. Interested in applying technical skills to real-world software development challenges."
+      
+      Requirements:
+      1. Start with education level or experience descriptor
+      2. List 3-4 specific technologies or skills
+      3. Mention experience context (internship, projects, work, etc.)
+      4. End with career interest or goal
+      5. Write naturally, not robotic
+      6. Keep it 30-40 words exactly
+      
+      IMPORTANT: Return ONLY the summary text. No explanations, no labels, no word count markers, no additional text.
+    `;
+
+    try {
+      const result = await generateTextWithFallback(prompt);
+      if (!result || !result.trim()) {
+        throw new Error("AI generation returned empty result");
+      }
+      
+      const cleanedResult = result.trim()
+        .replace(/^["']|["']$/g, "") // Remove surrounding quotes
+        .replace(/\([\d]+-[\d]+ words?\)/gi, "") // Remove word count markers
+        .replace(/Summary:|Professional Summary:|^[-*]\s*/gi, "") // Remove labels
+        .trim();
+      
+      return cleanedResult;
+    } catch (error) {
+      console.error(
+        "Error improving content with AI, using heuristic improvement:",
+        error
+      );
+      
+      // Heuristic fallback that respects the format
+      const topSkills = userSkills.split(",").slice(0, 3).join(", ").trim();
+      let educationLevel = "Professional";
+      
+      if (yearsOfExp === 0) {
+        educationLevel = "Recent graduate";
+      } else if (yearsOfExp < 2) {
+        educationLevel = "Early-career professional";
+      } else if (yearsOfExp < 5) {
+        educationLevel = `${user.industry || "Professional"} with ${yearsOfExp}+ years experience`;
+      }
+      
+      const experienceContext = yearsOfExp === 0 ? "academic projects and internships" : "professional experience";
+      const careerGoal = "focused on delivering impactful solutions and driving innovation";
+      
+      const heuristic = `${educationLevel} with practical experience in ${topSkills} through ${experienceContext}. ${careerGoal}.`;
+      
+      if (!heuristic) {
+        throw new Error("Failed to generate improvement");
+      }
+      return heuristic;
+    }
+  }
+
+  // Default handling for other types
   const prompt = `
     As an expert resume writer, improve the following ${type} description for a ${user.industry} professional.
     Make it more impactful, quantifiable, and aligned with industry standards.
@@ -187,13 +270,21 @@ export async function improveWithAI({ current, type }) {
   `;
 
   try {
-    return await generateTextWithFallback(prompt);
+    const result = await generateTextWithFallback(prompt);
+    if (!result || !result.trim()) {
+      throw new Error("AI generation returned empty result");
+    }
+    return result;
   } catch (error) {
     console.error(
       "Error improving content with AI, using heuristic improvement:",
       error
     );
-    return buildHeuristicImprovement(current, type);
+    const heuristic = buildHeuristicImprovement(current, type);
+    if (!heuristic) {
+      throw new Error("Failed to generate improvement");
+    }
+    return heuristic;
   }
 }
 
@@ -218,16 +309,24 @@ export async function generateSummary({ summary, skills, experience, education, 
   });
 
   try {
-    return await generateTextWithFallback(prompt);
+    const result = await generateTextWithFallback(prompt);
+    if (!result || !result.trim()) {
+      throw new Error("AI generation returned empty result");
+    }
+    return result;
   } catch (error) {
     console.error("Error generating summary with AI, using heuristic summary:", error);
-    return buildHeuristicSummary({
+    const heuristic = buildHeuristicSummary({
       summary,
       skills,
       experience,
       projects,
       industry: user.industry,
     });
+    if (!heuristic) {
+      throw new Error("Failed to generate summary");
+    }
+    return heuristic;
   }
 }
 
