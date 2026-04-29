@@ -20,16 +20,19 @@ export default function Footer() {
       name: "Nitish Kumar Patel",
       github: "https://github.com/anavarin68",
       linkedin: "https://www.linkedin.com/in/nitish-kumar-patel-0738641b4/",
+      email: "kumarpateln7@gmail.com",
     },
     {
       name: "Khushi Gupta",
       github: "https://github.com/Khushi-0202",
       linkedin: "https://www.linkedin.com/in/khushi-gupta-85a373293/",
+      email: "khushigupta192602@gmail.com",
     },
     {
       name: "Rajiv Ranjan Malviya",
       github: "https://github.com/rajiv8577",
       linkedin: "https://www.linkedin.com/in/rajivmalviya/",
+      email: "rkmalviya8577@gmail.com",
     },
   ];
 
@@ -83,6 +86,13 @@ export default function Footer() {
                     {member.name}
                   </p>
                   <div className="flex gap-1.5">
+                    <Link
+                      href={`mailto:${member.email}`}
+                      className="inline-flex h-6 w-6 items-center justify-center rounded bg-background border border-border/60 text-muted-foreground transition-all hover:border-red-500 hover:bg-red-500/10 hover:text-red-500"
+                      title="Email"
+                    >
+                      <Mail className="h-3 w-3" />
+                    </Link>
                     <Link
                       href={member.github}
                       target="_blank"

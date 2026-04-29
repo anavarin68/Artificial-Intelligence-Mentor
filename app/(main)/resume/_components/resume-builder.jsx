@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -38,6 +38,7 @@ export default function ResumeBuilder({
   const [activeTab, setActiveTab] = useState("edit");
   const [previewContent, setPreviewContent] = useState(initialContent);
   const { user } = useUser();
+  const saveResultRef = useRef(null);
 
   const {
     control,
@@ -216,22 +217,24 @@ export default function ResumeBuilder({
 
   // Handle save result
   useEffect(() => {
-    if (saveResult && !isSaving) {
+    if (saveResult && !isSaving && saveResult !== saveResultRef.current) {
+      // Only process if this is a new save result
+      saveResultRef.current = saveResult;
       toast.success("Resume saved successfully!");
 
       if (typeof onVersionSaved === "function") {
-          onVersionSaved({
-            id: crypto.randomUUID(),
-            title: `Saved ${new Date().toLocaleString()}`,
-            content: previewContent,
-            createdAt: new Date().toISOString(),
-          });
+        onVersionSaved({
+          id: crypto.randomUUID(),
+          title: `Saved ${new Date().toLocaleString()}`,
+          content: previewContent,
+          createdAt: new Date().toISOString(),
+        });
       }
     }
     if (saveError) {
       toast.error(saveError.message || "Failed to save resume");
     }
-  }, [saveResult, saveError, isSaving, onVersionSaved]);
+  }, [saveResult, saveError, isSaving, onVersionSaved, previewContent]);
 
   const [isGenerating, setIsGenerating] = useState(false);
 
