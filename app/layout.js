@@ -10,8 +10,8 @@ import { dark } from "@clerk/themes";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: "AI Career Coach",
-  description: "",
+  title: "AIM",
+  description: "Artificial Intelligence Mentor - Your AI Career Coach",
 };
 
 export default function RootLayout({ children }) {
