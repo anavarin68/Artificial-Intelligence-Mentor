@@ -23,7 +23,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { BarLoader } from "react-spinners";
+import { LoadingSpinner } from "@/components/ui/loading-spinner";
 
 export default function CodingPractice() {
   const [config, setConfig] = useState({
@@ -114,7 +114,7 @@ export default function CodingPractice() {
         </CardFooter>
       </Card>
 
-      {loading && <BarLoader className="mt-2" width={"100%"} color="gray" />}
+      {loading && <LoadingSpinner message="Generating coding challenges..." />}
 
       {data?.length > 0 && (
         <div className="space-y-4">

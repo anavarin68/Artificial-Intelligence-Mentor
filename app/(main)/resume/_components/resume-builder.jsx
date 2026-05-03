@@ -29,6 +29,7 @@ import useFetch from "@/hooks/use-fetch";
 import { useUser } from "@clerk/nextjs";
 import { resumeSchema } from "@/app/lib/schema";
 import html2pdf from "html2pdf.js/dist/html2pdf.min.js";
+import { InlineLoadingSpinner } from "@/components/ui/loading-spinner";
 
 export default function ResumeBuilder({
   initialContent,
@@ -50,7 +51,7 @@ export default function ResumeBuilder({
   } = useForm({
     resolver: zodResolver(resumeSchema),
     defaultValues: {
-      contactInfo: {},
+      contactInfo: { name: "" },
       summary: "",
       skills: "",
       experience: [],
@@ -161,7 +162,7 @@ export default function ResumeBuilder({
   };
 
   const resumeData = {
-    fullName: user?.fullName || `${user?.firstName || ""} ${user?.lastName || ""}`.trim(),
+    fullName: formValues.contactInfo?.name || user?.fullName || `${user?.firstName || ""} ${user?.lastName || ""}`.trim(),
     email: formValues.contactInfo?.email,
     phone: formValues.contactInfo?.mobile,
     location: formValues.contactInfo?.location,
@@ -441,7 +442,7 @@ export default function ResumeBuilder({
           >
             {isSaving ? (
               <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <InlineLoadingSpinner size="sm" className="mr-2" />
                 Saving...
               </>
             ) : (
@@ -456,7 +457,7 @@ export default function ResumeBuilder({
               <Button disabled={isGenerating}>
                 {isGenerating ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    <InlineLoadingSpinner size="sm" className="mr-2" />
                     Exporting...
                   </>
                 ) : (
@@ -494,6 +495,20 @@ export default function ResumeBuilder({
               <h3 className="text-lg font-medium">Contact Information</h3>
               <div className="grid grid-cols-1 gap-4 rounded-2xl border border-border/60 bg-background/60 p-5 shadow-sm md:grid-cols-2">
                 <div className="space-y-2">
+                  <label className="text-sm font-medium">Full Name</label>
+                  <Input
+                    {...register("contactInfo.name")}
+                    type="text"
+                    placeholder="John Doe"
+                    error={errors.contactInfo?.name}
+                  />
+                  {errors.contactInfo?.name && (
+                    <p className="text-sm text-red-500">
+                      {errors.contactInfo.name.message}
+                    </p>
+                  )}
+                </div>
+                <div className="space-y-2">
                   <label className="text-sm font-medium">Email</label>
                   <Input
                     {...register("contactInfo.email")}
@@ -512,7 +527,8 @@ export default function ResumeBuilder({
                   <Input
                     {...register("contactInfo.mobile")}
                     type="tel"
-                    placeholder="+1 234 567 8900"
+                    placeholder="1234567890"
+                    maxLength="10"
                   />
                   {errors.contactInfo?.mobile && (
                     <p className="text-sm text-red-500">
@@ -559,21 +575,6 @@ export default function ResumeBuilder({
                     </p>
                   )}
                 </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-medium">
-                    Twitter/X Profile
-                  </label>
-                  <Input
-                    {...register("contactInfo.twitter")}
-                    type="url"
-                    placeholder="https://twitter.com/your-handle"
-                  />
-                  {errors.contactInfo?.twitter && (
-                    <p className="text-sm text-red-500">
-                      {errors.contactInfo.twitter.message}
-                    </p>
-                  )}
-                </div>
               </div>
             </div>
 
@@ -601,7 +602,7 @@ export default function ResumeBuilder({
                 >
                   {isGeneratingSummary ? (
                     <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      <InlineLoadingSpinner size="sm" className="mr-2" />
                       Generating...
                     </>
                   ) : (
@@ -619,7 +620,7 @@ export default function ResumeBuilder({
                 >
                   {isImprovingSummary ? (
                     <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      <InlineLoadingSpinner size="sm" className="mr-2" />
                       Improving...
                     </>
                   ) : (

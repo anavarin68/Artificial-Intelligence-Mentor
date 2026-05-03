@@ -23,7 +23,7 @@ import {
 import { generateQuiz, saveQuizResult } from "@/actions/interview";
 import QuizResult from "./quiz-result";
 import useFetch from "@/hooks/use-fetch";
-import { BarLoader } from "react-spinners";
+import { LoadingSpinner, InlineLoadingSpinner } from "@/components/ui/loading-spinner";
 
 export default function Quiz({ initialConfig = {} }) {
   const mergedInitialConfig = {
@@ -130,7 +130,7 @@ export default function Quiz({ initialConfig = {} }) {
   };
 
   if (generatingQuiz) {
-    return <BarLoader className="mt-4" width={"100%"} color="gray" />;
+    return <LoadingSpinner message="Generating quiz..." />;
   }
 
   // Show results if quiz is completed
@@ -332,12 +332,18 @@ export default function Quiz({ initialConfig = {} }) {
           disabled={!answers[currentQuestion] || savingResult}
           className="ml-auto"
         >
-          {savingResult && (
-            <BarLoader className="mt-4" width={"100%"} color="gray" />
+          {savingResult ? (
+            <>
+              <InlineLoadingSpinner size="sm" className="mr-2" />
+              Saving...
+            </>
+          ) : (
+            <>
+              {currentQuestion < quizData.length - 1
+                ? "Next Question"
+                : "Finish Quiz"}
+            </>
           )}
-          {currentQuestion < quizData.length - 1
-            ? "Next Question"
-            : "Finish Quiz"}
         </Button>
       </CardFooter>
     </Card>

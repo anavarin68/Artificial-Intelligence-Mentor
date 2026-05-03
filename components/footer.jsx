@@ -39,8 +39,8 @@ export default function Footer() {
   return (
     <footer className="border-t border-border/60 bg-background">
       {/* Main Footer Content */}
-      <div className="container mx-auto px-4 py-12 md:py-16">
-        <div className="grid grid-cols-1 gap-12 md:gap-8 md:grid-cols-3">
+      <div className="container mx-auto px-4 py-8 sm:py-10 md:py-12 lg:py-16">
+        <div className="grid grid-cols-1 gap-8 sm:gap-10 md:gap-8 md:grid-cols-3">
           {/* Brand Section */}
           <div>
             <div className="space-y-3">
@@ -75,20 +75,20 @@ export default function Footer() {
 
           {/* Our Team */}
           <div>
-            <h4 className="mb-4 font-semibold">Our Team</h4>
-            <div className="grid grid-cols-3 gap-4">
+            <h4 className="mb-3 sm:mb-4 font-semibold text-sm sm:text-base">Our Team</h4>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 md:gap-4">
               {teamMembers.map((member) => (
                 <div
                   key={member.name}
-                  className="flex flex-col items-center text-center space-y-2 p-3 rounded-lg border border-border/40 bg-muted/20 transition-all hover:border-primary/50 hover:bg-muted/40"
+                  className="flex flex-col items-center text-center space-y-1.5 sm:space-y-2 p-2 sm:p-3 rounded-lg border border-border/40 bg-muted/20 transition-all hover:border-primary/50 hover:bg-muted/40"
                 >
                   <p className="text-xs font-medium text-foreground leading-tight line-clamp-2">
                     {member.name}
                   </p>
-                  <div className="flex gap-1.5">
+                  <div className="flex gap-1">
                     <Link
                       href={`mailto:${member.email}`}
-                      className="inline-flex h-6 w-6 items-center justify-center rounded bg-background border border-border/60 text-muted-foreground transition-all hover:border-red-500 hover:bg-red-500/10 hover:text-red-500"
+                      className="inline-flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded bg-background border border-border/60 text-muted-foreground transition-all hover:border-red-500 hover:bg-red-500/10 hover:text-red-500"
                       title="Email"
                     >
                       <Mail className="h-3 w-3" />
@@ -120,13 +120,13 @@ export default function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-border/60 bg-muted/20 px-4 py-6">
+      <div className="border-t border-border/60 bg-muted/20 px-4 py-4 sm:py-5 md:py-6">
         <div className="container mx-auto">
-          <div className="flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
-            <p className="text-sm text-muted-foreground">
+          <div className="flex flex-col items-center justify-between gap-3 sm:gap-4 text-center md:flex-row md:text-left">
+            <p className="text-xs sm:text-sm text-muted-foreground">
               Made with{" "}
               <span className="inline-flex items-center gap-1">
-                <Heart className="h-4 w-4 fill-red-500 text-red-500" />
+                <Heart className="h-3 sm:h-4 w-3 sm:w-4 fill-red-500 text-red-500" />
               </span>
               by Team AIM
             </p>

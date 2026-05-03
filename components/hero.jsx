@@ -7,7 +7,7 @@ import { Sparkles, ArrowRight, FileText, Zap, PenTool, BarChart3 } from "lucide-
 
 const HeroSection = () => {
   return (
-    <section className="w-full pt-32 md:pt-40 pb-20 md:pb-28 lg:pb-40 relative overflow-hidden">
+    <section className="w-full pt-20 sm:pt-28 md:pt-32 lg:pt-40 pb-12 sm:pb-16 md:pb-20 lg:pb-28 relative overflow-hidden">
       {/* Animated gradient background */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute -top-40 -right-40 w-96 h-96 bg-gradient-to-br from-blue-500 to-blue-300 rounded-full blur-3xl opacity-20 animate-float"></div>
@@ -15,7 +15,7 @@ const HeroSection = () => {
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-r from-pink-300 via-purple-300 to-blue-300 rounded-full blur-3xl opacity-10 animate-pulse"></div>
       </div>
 
-      <div className="space-y-8 md:space-y-10 text-center">
+      <div className="space-y-6 sm:space-y-8 md:space-y-10 text-center">
         {/* Badge */}
         <div className="flex justify-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-blue-500/20 backdrop-blur-sm">
@@ -28,7 +28,7 @@ const HeroSection = () => {
 
         {/* Main Heading */}
         <div className="space-y-6 mx-auto max-w-5xl">
-          <h1 className="text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tighter leading-tight">
             <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent animate-gradient">
               Transform Your
             </span>
@@ -37,7 +37,7 @@ const HeroSection = () => {
               Career with AI
             </span>
           </h1>
-          <p className="mx-auto max-w-2xl text-xl md:text-2xl text-muted-foreground leading-relaxed font-medium">
+          <p className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl lg:text-2xl text-muted-foreground leading-relaxed font-medium">
             Master interviews, optimize your resume, and accelerate your career growth with our intelligent AI mentor designed for modern professionals.
           </p>
         </div>
@@ -62,7 +62,7 @@ const HeroSection = () => {
           </div>
 
           {/* Feature Cards Container */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 w-full max-w-7xl px-4 relative z-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8 w-full max-w-7xl px-0 sm:px-4 relative z-10">
             
             {/* Resume Card */}
             <div className="group relative">

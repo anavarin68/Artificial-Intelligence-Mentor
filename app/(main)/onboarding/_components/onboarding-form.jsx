@@ -41,6 +41,7 @@ import { Progress } from "@/components/ui/progress";
 import useFetch from "@/hooks/use-fetch";
 import { onboardingSchema } from "@/app/lib/schema";
 import { updateUser } from "@/actions/user";
+import { InlineLoadingSpinner } from "@/components/ui/loading-spinner";
 
 const STEPS = [
   {
@@ -738,7 +739,7 @@ export default function OnboardingForm({ industries }) {
                     <Button type="submit" disabled={updateLoading}>
                       {updateLoading ? (
                         <>
-                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                          <InlineLoadingSpinner size="sm" className="mr-2" />
                           Saving...
                         </>
                       ) : (

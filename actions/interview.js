@@ -230,6 +230,15 @@ function normalizeQuizOptions(options = {}) {
   };
 }
 
+function shuffleOptions(options, correctAnswer) {
+  // Create a copy of options and shuffle them
+  const shuffled = [...options].sort(() => Math.random() - 0.5);
+  return {
+    shuffled,
+    correctAnswer, // The correctAnswer stays as the original string
+  };
+}
+
 function validateQuizPayload(questions, expectedCount) {
   if (!Array.isArray(questions) || questions.length < expectedCount) {
     throw new Error("Invalid quiz format from model");
@@ -237,12 +246,15 @@ function validateQuizPayload(questions, expectedCount) {
 
   const sanitizedQuestions = questions
     .slice(0, expectedCount)
-    .map((q) => ({
-      question: q?.question,
-      options: q?.options,
-      correctAnswer: q?.correctAnswer,
-      explanation: q?.explanation,
-    }));
+    .map((q) => {
+      const { shuffled, correctAnswer } = shuffleOptions(q?.options, q?.correctAnswer);
+      return {
+        question: q?.question,
+        options: shuffled,
+        correctAnswer: correctAnswer,
+        explanation: q?.explanation,
+      };
+    });
 
   const isValid = sanitizedQuestions.every(
     (q) =>
@@ -441,7 +453,14 @@ function generateFallbackQuiz(industry, skills = [], options = {}) {
     },
   ];
 
-  return questionBank.slice(0, questionCount);
+  return questionBank.slice(0, questionCount).map((q) => {
+    const { shuffled, correctAnswer } = shuffleOptions(q.options, q.correctAnswer);
+    return {
+      ...q,
+      options: shuffled,
+      correctAnswer: correctAnswer,
+    };
+  });
 }
 
 export async function generateQuiz(options = {}) {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { UploadCloud, FileText, Sparkles, X } from "lucide-react";
+import { UploadCloud, FileText, Sparkles, X, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import ResumeScorer from "@/app/(main)/resume/_components/resume-scorer";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
+import { LoadingSpinner } from "@/components/ui/loading-spinner";
 
 const SUPPORTED_EXTENSIONS = ["txt", "md", "markdown", "pdf", "docx"];
 
@@ -217,8 +218,17 @@ export default function ATSScoreDashboard() {
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isReadingFile}
               >
-                <FileText className="mr-2 h-4 w-4" />
-                {isReadingFile ? "Reading file..." : "Choose File"}
+                {isReadingFile ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Reading file...
+                  </>
+                ) : (
+                  <>
+                    <FileText className="mr-2 h-4 w-4" />
+                    Choose File
+                  </>
+                )}
               </Button>
               <input
                 ref={fileInputRef}

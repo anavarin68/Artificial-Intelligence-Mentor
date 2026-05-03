@@ -21,6 +21,7 @@ import useFetch from "@/hooks/use-fetch";
 import { coverLetterSchema } from "@/app/lib/schema";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { InlineLoadingSpinner } from "@/components/ui/loading-spinner";
 
 export default function CoverLetterGenerator() {
   const router = useRouter();
@@ -118,7 +119,7 @@ export default function CoverLetterGenerator() {
               <Button type="submit" disabled={generating}>
                 {generating ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    <InlineLoadingSpinner size="sm" className="mr-2" />
                     Generating...
                   </>
                 ) : (

@@ -60,12 +60,12 @@ export const onboardingSchema = z.object({
 });
 
 export const contactSchema = z.object({
+  name: z.string().min(1, "Name is required"),
   email: z.string().email("Invalid email address"),
-  mobile: z.string().optional(),
+  mobile: z.string().regex(/^\d{0,10}$/, "Mobile number can contain up to 10 digits").optional(),
   location: z.string().optional(),
   linkedin: z.string().optional(),
   github: z.string().optional(),
-  twitter: z.string().optional(),
 });
 
 export const entrySchema = z
